@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+    <!-- <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .calculator {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+        input[type="number"] {
+            width: 80%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .buttons button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .buttons button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .error {
+            margin-top: 10px;
+            color: red;
+            font-size: 14px;
+        }
+    </style> -->
+    <style>
+     body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 280px;
+        }
+        .display {
+            background: #f4f4f4;
+            padding: 10px;
+            font-size: 22px;
+            text-align: right;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button.operator {
+            background: #FF9800;
+        }
+        button.operator:hover {
+            background: #e68a00;
+        }
+        button.clear {
+            background: #f44336;
+        }
+        button.clear:hover {
+            background: #d32f2f;
+        }
+        button.equal {
+            background: #2196F3;
+            grid-column: span 2;
+        }
+        button.equal:hover {
+            background: #1976D2;
+        }
+    </style>
+
+
+</head>
+<body>
+ <!-- <div align="center">
+ 
+  <span class="border">
+   
+   <h1>Simple Calculator</h1>
+  
+ 	<form>
+			<input type="number" name="num1"  th:value="${num1}"> <input type="number"
+				name="num2" th:value="${num1}"> <br> <br>
+			<button formaction="add">+</button>
+			<button formaction="sub">-</button>
+			<button formaction="mul">*</button>
+			<button formaction="div">/</button>
+			<button formaction="mod">%</button>
+		</form>
+          
+          
+          
+          <div th:if="${result}" class="result" th:text="${result}"></div>
+		
+
+		
+
+ 
+ 
+    </span>
+ </div> -->
+ <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="backspace()">⌫</button>
+        <button class="operator" onclick="append('%')">%</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+   
+
+ <!-- <script th:if="${result}">
+		 
+		alert("[[${result}]]");
+		
+		
+		</script> -->
+
+        <!-- <script>
+function calculate(op) {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+    let result = 0;
+    let error = "";
+
+    if (isNaN(num1) || isNaN(num2)) {
+        error = "Please enter both numbers!";
+    } else {
+        switch (op) {
+            case '+': result = num1 + num2; break;
+            case '-': result = num1 - num2; break;
+            case '*': result = num1 * num2; break;
+            case '/':
+                if (num2 === 0) {
+                    error = "Cannot divide by zero!";
+                } else {
+                    result = num1 / num2;
+                }
+                break;
+            case '%':
+                if (num2 === 0) {
+                    error = "Cannot modulus by zero!";
+                } else {
+                    result = num1 % num2;
+                }
+                break;
+        }
+    }
+
+    document.getElementById("error").textContent = error;
+    document.getElementById("result").textContent = error ? "" : "Result: " + result;
+}
+</script> -->
+
+<script>
+let display = document.getElementById("display");
+
+function append(value) {
+    if (display.textContent === "0" && value !== ".") {
+        display.textContent = value;
+    } else {
+        display.textContent += value;
+    }
+}
+
+function clearDisplay() {
+    display.textContent = "0";
+}
+
+function backspace() {
+    display.textContent = display.textContent.slice(0, -1) || "0";
+}
+
+function calculate() {
+    try {
+        display.textContent = eval(display.textContent.replace('÷','/').replace('×','*'));
+    } catch (e) {
+        display.textContent = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
